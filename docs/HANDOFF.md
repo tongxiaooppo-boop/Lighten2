@@ -5,7 +5,7 @@
 ## 現況
 
 - 線上：https://tongxiaooppo-boop.github.io/Lighten2/ ，push 到 master 就發布（GitHub Pages）。
-- 電腦手機框已發布。設計整理（decisions #163）在分支 `ui-design-pass`，等使用者看過才合併發布。
+- 電腦手機框已發布。設計整理（decisions #163，ed89601）已發布，沒有未完成的 UI 工作。
 
 ## 手機框（decisions #162）
 
@@ -15,7 +15,7 @@
 
 ## UI 修改紀錄
 
-### 2026-12-23 設計整理（分支 `ui-design-pass`，decisions #163）
+### 2026-12-23 設計整理（ed89601，decisions #163，已發布）
 
 - 字級收成 5 種（`--fs-xs`～`--fs-xl`，大數字另計），圓角收成 `--radius-ctl`、`--radius-card`，色碼收進變數。新樣式請用這些變數。
 - 按鈕、輸入框跟著各風格的字型；加鍵盤焦點框；收合區塊統一用右邊的箭頭（`details > summary::after`）。
