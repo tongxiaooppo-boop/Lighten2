@@ -10,6 +10,10 @@ try { if (top.document.documentElement.classList.contains('desk')) document.docu
 <title>輕盈計畫 使用說明</title>
 <link rel="preconnect" href="https://fonts.googleapis.com" />
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;700&display=swap" />
+<script>
+  // 在 App 裡打開時跟著 App 的外觀風格（同一個 localStorage 設定）
+  try { document.documentElement.dataset.skin = localStorage.getItem("lighten2.skin") || "sport"; } catch (e) { /* 用預設 */ }
+</script>
 <style>
 :root {
   --bg: #FFFBF5;
@@ -23,6 +27,15 @@ try { if (top.document.documentElement.classList.contains('desk')) document.docu
   --line: #EADFD0;
   --note-bg: #F6EFE4;
 }
+html[data-skin="sport"] {
+  --bg: #F6F8F4; --bg-soft: #EEF1EC; --ink: #10202B; --ink-soft: #5A6873; --accent: #12263A;
+  --accent-deep: #12263A; --accent-bg: #E4E9E1; --line: #CBD3C8; --note-bg: #E9EEE5;
+}
+html[data-skin="pastel"] {
+  --bg: #FFFAF6; --bg-soft: #FFF5EF; --ink: #4A3F5C; --ink-soft: #6F627F; --accent: #A6533B;
+  --accent-deep: #7A4A3A; --accent-bg: #FFE3D6; --line: #F2DCD3; --note-bg: #FFF1EA;
+}
+html:is([data-skin="sport"], [data-skin="pastel"]) :is(h1, h2) { font-family: inherit !important; }
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
@@ -120,12 +133,12 @@ table.t th { background: var(--note-bg); }
   .pairs { grid-template-columns: 1fr 1fr; }
 }
 
-.tabbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; padding: .5rem 0; border-bottom: 1px solid #EFE3D2; margin: 10px 0 0; }
+.tabbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; padding: .5rem 0; border-bottom: 1px solid var(--line); margin: 10px 0 0; }
 .tabbar button {
   min-width: 0; min-height: 44px; padding: .4rem .1rem; font-size: .78rem; line-height: 1.2; text-align: center; white-space: nowrap;
-  border: 1px solid #EFE3D2; border-radius: 10px; background: #fff; color: #796B57; font-family: inherit; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink-soft); font-family: inherit; cursor: pointer;
 }
-.tabbar button.is-active { background: #A85829; border-color: #A85829; color: #fff; }
+.tabbar button.is-active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .toplinks { display: none; gap: .5rem; margin: 10px 0 0; flex-wrap: wrap; }
 .js .toplinks { display: flex; }
 .toplinks a { font-size: .88rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 .8em; text-decoration: none; background: #fff; color: var(--ink-soft); }
@@ -133,9 +146,9 @@ table.t th { background: var(--note-bg); }
 .subbar { display: flex; flex-wrap: wrap; gap: .4rem; margin: .6rem 0 .4rem; }
 .subbar button {
   flex: 1 1 auto; min-height: 44px; padding: 0 .7rem; font-size: .95rem; font-family: inherit;
-  border: 1px solid #EFE3D2; border-radius: 10px; background: #fff; color: #5A4C3A; cursor: pointer;
+  border: 1px solid var(--line); border-radius: 10px; background: #fff; color: var(--ink); cursor: pointer;
 }
-.subbar button.selected { border-color: #A85829; background: #FBF0E6; color: #3A2E22; font-weight: 600; }
+.subbar button.selected { border-color: var(--accent); background: var(--accent-bg); color: var(--ink); font-weight: 600; }
 .tabbar, .subbar { display: none; }
 .js .tabbar { display: grid; }
 .js .subbar { display: flex; }
@@ -328,10 +341,10 @@ html:not(.js) .subpane { margin-top: 1.4rem; }
 <p>一張卡可能是下面幾種樣子：</p>
 <dl class="msgs">
   <dt>有建議</dt>
-  <dd>每個時段一張固定的時段插畫（不是食物照片）、建議的名稱，下面一行像這樣：<span class="msg">● · 約 700 kcal（基準 640 kcal，含用油約 10g，未含沙拉醬）· 配額 700 kcal</span>
+  <dd>每個時段一張固定的時段插畫（不是食物照片）、建議的名稱，下面一行像這樣：<span class="msg">約 700 kcal　配額 700　含用油約 10g　做法簡單</span>
     <ul>
-      <li>小圓點是準備難度：綠、黃是「快煮」做得到的簡單程度，紅比較費工、要「開伙」。</li>
-      <li>「約 N kcal」是配合你這個時段配額放大或縮小之後的熱量；「基準」是原本食譜的熱量；「配額」是這個時段分到的熱量。</li>
+      <li>自煮的建議會寫準備難度：「做法簡單」「做法普通」是「快煮」做得到的，「做法費工」要「開伙」。</li>
+      <li>「約 N kcal」是配合你這個時段配額放大或縮小之後的熱量；「基準」是原本的熱量，和「約 N kcal」不同時才會寫；「配額」是這個時段分到的熱量。</li>
       <li>「含用油約 Ng」是自煮把煎炒的油算進去；「未含沙拉醬」之類寫「未含…」，表示那樣東西沒有算進熱量（見〈自煮〉）。</li>
     </ul>
     卡片上的按鈕（同一排、一樣高）：
@@ -436,7 +449,7 @@ html:not(.js) .subpane { margin-top: 1.4rem; }
   <li><b>同一天不重複：</b>自煮的主蛋白質（家常餐是第一道菜）一天只出現一次，連今天已經記下的餐也算；超商與外食的同一個品項，一天只出現在一個時段。</li>
   <li><b>不主動推薦的東西：</b>含糖飲料、甜點零食（不是禁止，你照樣可以「自己選」）；熱量只有很寬的範圍、沒有代表值的外食品項（太不準）。</li>
   <li><b>家常菜依季節：</b>有些菜只在特定季節出現。</li>
-  <li><b>快煮：</b>設成「快煮」的時段，只出現食材與做法都簡單的自煮（準備難度綠、黃）；要顧火久煮、烤、舒肥、滷燉的不出現。</li>
+  <li><b>快煮：</b>設成「快煮」的時段，只出現食材與做法都簡單的自煮（做法簡單、普通）；要顧火久煮、烤、舒肥、滷燉的不出現。</li>
 </ul>
 
 <h4>3. 這個時段的來源偏好，決定從哪裡挑</h4>
@@ -777,7 +790,7 @@ html:not(.js) .subpane { margin-top: 1.4rem; }
 
 <h4>步驟 1：快煮或開伙</h4>
 <ul>
-  <li>「快煮（簡單料理）」：食材和做法都要是簡單的（準備難度圓點綠、黃）；家常菜裡要顧火久煮的菜不能選，電鍋可以先預約的算快煮。</li>
+  <li>「快煮（簡單料理）」：食材和做法都要是簡單的（做法簡單、普通）；家常菜裡要顧火久煮的菜不能選，電鍋可以先預約的算快煮。</li>
   <li>「開伙」：不限難度，快煮做得到的它都包含。</li>
   <li>這個選擇會成為這一餐的紀錄型態（快煮／開伙）。</li>
   <li>在快煮裡，比較費工的食材和做法（例如「烤／氣炸」「舒肥」、要久煮的家常菜）會灰掉，寫「快煮不做」。如果你先在開伙選好、才切到快煮，已選的東西還在，仍然可以點掉；但「記下」會按不下去，提示哪一樣快煮不做，換掉或切回開伙就好。</li>

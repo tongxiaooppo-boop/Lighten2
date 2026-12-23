@@ -27,6 +27,16 @@
   /* 經典（預設）介面用宋體；運動風、粉彩風在各自 skin 檔覆蓋成黑體／圓體 */
   --font-body: "Noto Serif TC", "Songti TC", "PMingLiU", "MingLiU", serif;
   --font-display: "Noto Serif TC", serif;
+  /* 字級只用這 5 種（大數字另計），圓角只用控制項、卡片兩種 */
+  --fs-xs: 0.75rem;
+  --fs-sm: 0.875rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --c-focus: var(--c-accent);
+  --c-desk: #24333F;
+  --c-desk-edge: #0B1218;
+  --radius-ctl: 10px;
   --radius-card: 14px;
   --radius-btn: 999px;
 }
@@ -41,7 +51,7 @@ html.desk,
 html.desk[data-skin] body { /* 帶 [data-skin] 才蓋得過粉彩風的背景圓點 */
   height: 100%;
   overflow: hidden;
-  background: #24333F;
+  background: var(--c-desk);
 }
 html.desk body > :not(.desk-wrap) {
   display: none;
@@ -57,7 +67,7 @@ html.desk body > :not(.desk-wrap) {
   box-sizing: content-box;
   width: 390px;
   height: min(844px, calc(100vh - 60px));
-  border: 10px solid #0B1218;
+  border: 10px solid var(--c-desk-edge);
   border-radius: 36px;
   background: var(--c-bg);
   box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5);
@@ -65,6 +75,22 @@ html.desk body > :not(.desk-wrap) {
 html.in-desk,
 html.in-desk * {
   scrollbar-width: none;
+}
+
+/* 按鈕、輸入框預設不會繼承字型，經典的宋體、粉彩的圓體會在這裡斷掉 */
+button,
+input,
+select {
+  font-family: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--c-focus);
+  outline-offset: 2px;
+}
+
+button:not(:disabled):active {
+  opacity: 0.75;
 }
 
 body {
@@ -82,7 +108,7 @@ body {
 
 .app-header h1 {
   margin: 0;
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
 }
 
 /* 標題字體（美食風：標題用襯線字，正文維持系統字型堆疊） */
@@ -111,7 +137,7 @@ body {
 
 .tab-btn {
   padding: 0.5rem 1rem;
-  font-size: 1rem;
+  font-size: var(--fs-md);
   border: 1px solid var(--c-line);
   border-radius: var(--radius-btn);
   background-color: var(--c-surface);
@@ -121,7 +147,7 @@ body {
 }
 
 .tab-btn:hover {
-  background-color: var(--c-accent-soft);
+  background-color: var(--c-accent-tint);
 }
 
 .tab-btn.is-active {
@@ -135,7 +161,17 @@ body {
 }
 
 .tab-panel h2 {
-  margin-top: 0.5rem;
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+}
+
+.tab-panel section > h3 {
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-lg);
 }
 
 /* 基本資料分頁：表單 */
@@ -143,12 +179,12 @@ body {
   border: 1px solid var(--c-line);
   border-radius: var(--radius-card);
   margin: 0 0 1rem;
-  padding: 0.75rem 0.9rem;
+  padding: 0.75rem 0.75rem;
 }
 
 .profile-form legend {
   font-weight: 600;
-  padding: 0 0.4rem;
+  padding: 0 0.5rem;
   color: var(--c-ink);
 }
 
@@ -167,8 +203,8 @@ body {
 .form-field label {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
-  font-size: 0.9rem;
+  gap: 0.25rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
@@ -187,10 +223,10 @@ body {
 
 .form-field input,
 .form-field select {
-  padding: 0.55rem 0.6rem;
+  padding: 0.5rem 0.5rem;
   border: 1px solid var(--c-line);
-  border-radius: 6px;
-  font-size: 1rem;
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-md);
   background-color: var(--c-surface);
   color: var(--c-ink);
   width: 100%;
@@ -202,28 +238,28 @@ body {
 
 /* 過敏原固定選項：勾選框橫向排列，窄螢幕自動換行 */
 .allergen-label {
-  margin: 0 0 0.3rem;
-  font-size: 0.9rem;
+  margin: 0 0 0.25rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
 .allergen-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem 0.9rem;
+  gap: 0.5rem 0.75rem;
   margin-bottom: 0.5rem;
 }
 
 .allergen-options .allergen-option {
-  gap: 0.3rem;
+  gap: 0.25rem;
   color: var(--c-ink);
 }
 
 .primary-btn {
-  padding: 0.6rem 1.4rem;
-  font-size: 1rem;
+  padding: 0.5rem 1.5rem;
+  font-size: var(--fs-md);
   border: none;
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-accent);
   color: var(--c-on-accent);
   cursor: pointer;
@@ -236,7 +272,7 @@ body {
 
 .targets-result {
   margin: 1rem 0;
-  padding: 0.9rem 1rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--c-line);
   border-radius: var(--radius-card);
   background-color: var(--c-accent-soft);
@@ -253,53 +289,53 @@ body {
   margin: 0;
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
-  gap: 0.4rem 1rem;
+  gap: 0.5rem 1rem;
 }
 
 .target-warning {
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
   color: var(--c-warn-ink);
 }
 
 .calibration-card {
-  margin: 0.6rem 0 0;
-  padding: 0.6rem 0.8rem;
+  margin: 0.5rem 0 0;
+  padding: 0.5rem 0.75rem;
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-bg);
   color: var(--c-ink);
 }
 
 .calibration-card h4 {
-  margin: 0 0 0.4rem;
-  font-size: 0.95rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-md);
 }
 
 .cal-target-row,
 .cal-trend,
 .cal-status {
-  font-size: 0.9rem;
-  margin: 0.2rem 0;
+  font-size: var(--fs-sm);
+  margin: 0.25rem 0;
 }
 
 .cal-pending {
-  margin-top: 0.6rem;
-  padding: 0.5rem 0.6rem;
+  margin-top: 0.5rem;
+  padding: 0.5rem 0.5rem;
   border-left: 3px solid var(--c-accent);
   background-color: var(--c-accent-soft);
 }
 
 .cal-pending p {
   margin: 0 0 0.5rem;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 .cal-reset {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 
 .today-hero-calibration {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 
 .today-cal-link {
@@ -309,13 +345,13 @@ body {
   color: var(--c-warn-ink);
   text-decoration: underline;
   cursor: pointer;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .today-cal-announce {
   margin: 0;
   color: var(--c-ink-2);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 
 .weight-widget {
@@ -330,7 +366,10 @@ body {
 
 .status-text {
   color: var(--c-accent);
-  min-height: 1.2em;
+  margin: 0 0 0.75rem;
+}
+.status-text:empty {
+  margin: 0;
 }
 
 /* 基本資料：資料備份（PRD 11.6）。只顯示筆數與日期，中性文字不上警示色 */
@@ -344,8 +383,8 @@ body {
 }
 .backup-note {
   color: var(--c-muted);
-  font-size: 0.9rem;
-  margin: 0.3rem 0 0.6rem;
+  font-size: var(--fs-sm);
+  margin: 0.25rem 0 0.5rem;
 }
 .backup-actions,
 .backup-guard {
@@ -353,7 +392,7 @@ body {
   flex-wrap: wrap;
   gap: 0.5rem;
   align-items: center;
-  margin: 0.6rem 0;
+  margin: 0.5rem 0;
 }
 .backup-actions .secondary-btn,
 .backup-actions .primary-btn,
@@ -365,7 +404,6 @@ body {
   display: inline-flex;
   align-items: center;
   box-sizing: border-box;
-  font-family: system-ui, -apple-system, "Segoe UI", sans-serif; /* label 會繼承內文字型，對齊旁邊的按鈕 */
 }
 /* 「還原」要先匯出或勾選才能按，不能按時要看得出來 */
 .backup-actions .primary-btn:disabled {
@@ -383,15 +421,15 @@ body {
 .backup-skip {
   display: inline-flex;
   align-items: center;
-  gap: 0.35rem;
+  gap: 0.25rem;
   min-height: 44px;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 .backup-preview {
-  margin-top: 0.6rem;
-  padding: 0.8rem;
+  margin-top: 0.5rem;
+  padding: 0.75rem;
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface-warm);
 }
 .backup-preview-title {
@@ -402,7 +440,7 @@ body {
 .backup-table {
   width: 100%;
   border-collapse: collapse;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 .backup-table tbody th {
   white-space: nowrap;
@@ -410,20 +448,20 @@ body {
 .backup-table th,
 .backup-table td {
   text-align: left;
-  padding: 0.3rem 0.4rem;
+  padding: 0.25rem 0.5rem;
   border-bottom: 1px solid var(--c-line);
   vertical-align: top;
 }
 .backup-drop {
   display: block;
   color: var(--c-muted);
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 .backup-problems {
-  margin: 0 0 0.6rem;
-  padding-left: 1.2rem;
+  margin: 0 0 0.5rem;
+  padding-left: 1.25rem;
   color: var(--c-ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
 }
 
 /* 今日建議分頁 */
@@ -432,10 +470,10 @@ body {
 }
 
 .secondary-btn {
-  padding: 0.5rem 1.1rem;
-  font-size: 0.95rem;
+  padding: 0.5rem 1rem;
+  font-size: var(--fs-md);
   border: 1px solid var(--c-accent);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
   color: var(--c-accent);
   cursor: pointer;
@@ -450,23 +488,23 @@ body {
 .today-hero {
   background-color: var(--c-surface);
   border: 1px solid var(--c-line);
-  border-radius: 20px;
-  padding: 1rem 1.2rem;
+  border-radius: var(--radius-card);
+  padding: 1rem 1.25rem;
   margin-bottom: 1rem;
   box-shadow: 0 6px 16px var(--c-shadow);
 }
 
 .today-hero-label {
   color: var(--c-muted);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
 .today-hero-kcal {
   display: flex;
   align-items: baseline;
-  gap: 0.4rem;
-  margin: 0.2rem 0 0.7rem;
+  gap: 0.5rem;
+  margin: 0.25rem 0 0.75rem;
 }
 
 /* display:flex 會蓋過 [hidden] 的預設 display:none，全部時段記錄完時要真的藏起來 */
@@ -484,38 +522,38 @@ body {
 
 .today-hero-kcal-unit {
   color: var(--c-muted);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
 }
 
 .today-hero-kcal-sub {
   color: var(--c-muted);
-  font-size: 0.85rem;
-  margin: -0.4rem 0 0.7rem;
+  font-size: var(--fs-sm);
+  margin: -0.5rem 0 0.75rem;
 }
 .today-hero-kcal-sub[hidden] {
   display: none;
 }
 
 .today-hero-nutrition {
-  margin-top: 0.8rem;
+  margin-top: 0.75rem;
   border-top: 1px dashed var(--c-line);
 }
 .today-hero-nutrition[hidden] {
   display: none;
 }
 .today-hero-nutrition summary {
-  padding: 0.7rem 0; /* 觸控區 44px */
-  margin-bottom: -0.6rem;
+  min-height: 44px;
+  margin-bottom: -0.5rem;
   cursor: pointer;
   color: var(--c-accent);
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
 }
 .today-hero-nutrition .today-hero-stat {
   display: flex;
   justify-content: space-between;
-  padding: 0.2rem 0;
+  padding: 0.25rem 0;
   border-bottom: 1px dotted var(--c-accent-soft);
 }
 .today-hero-nutrition .today-hero-stat-label {
@@ -523,7 +561,7 @@ body {
 }
 .today-hero-coverage-warn {
   margin-top: 0.5rem;
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--c-danger);
 }
 .today-hero-coverage-warn[hidden] {
@@ -531,32 +569,33 @@ body {
 }
 
 .today-hero-stats {
-  display: flex;
-  gap: 1.4rem;
-  flex-wrap: wrap;
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0.5rem 0.75rem;
 }
 
 .today-hero-stat-label {
   color: var(--c-muted);
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
 }
 
 .today-hero-stat-value {
   color: var(--c-ink);
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   font-weight: 700;
 }
 
 .rec-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-  gap: 0.9rem;
+  gap: 0.75rem;
 }
 
 .rec-card {
   border: 1px solid var(--c-line);
   border-radius: var(--radius-card);
-  padding: 0.8rem 0.9rem;
+  padding: 0.75rem 0.75rem;
   background-color: var(--c-surface);
   box-shadow: 0 4px 14px var(--c-shadow);
 }
@@ -566,13 +605,13 @@ body {
   width: 100%;
   height: 110px;
   object-fit: cover;
-  border-radius: 10px;
+  border-radius: var(--radius-ctl);
   margin-bottom: 0.5rem;
 }
 
 .rec-card h3 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
+  font-size: var(--fs-md);
 }
 
 .rec-body {
@@ -581,29 +620,29 @@ body {
 
 .rec-name {
   font-weight: 600;
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 
 .rec-meta {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
   margin-bottom: 0.5rem;
 }
 
 .rec-base {
   color: var(--c-muted);
-  margin-left: 0.3rem;
+  margin-left: 0.25rem;
 }
 
 .rec-fallback-note {
   margin: 0 0 0.5rem;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
 .rec-content-note {
-  margin: 0.2rem 0 0.5rem;
-  font-size: 0.85rem;
+  margin: 0.25rem 0 0.5rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
@@ -615,52 +654,52 @@ body {
 .rec-logged-note {
   color: var(--c-ink);
   font-weight: 600;
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.5rem;
 }
 
 .dislike-btn {
-  padding: 0.3rem 0.8rem;
-  font-size: 0.85rem;
-  border: 1px solid var(--c-danger-line);
-  border-radius: 6px;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--fs-sm);
+  border: 1px solid var(--c-line-strong);
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
-  color: var(--c-danger);
+  color: var(--c-ink-2);
   cursor: pointer;
 }
 
 .dislike-btn:hover {
-  background-color: var(--c-danger-tint);
+  background-color: var(--c-accent-soft);
 }
 
 .rec-log-btn {
-  margin-left: 0.4rem;
+  margin-left: 0.5rem;
 }
 
 .rec-undo-btn {
-  margin-left: 0.4rem;
+  margin-left: 0.5rem;
 }
 
 /* 「自己選」按鈕 + 「順便不要」chips */
 .rec-pick-btn {
-  margin-left: 0.4rem;
+  margin-left: 0.5rem;
 }
 .rec-empty + .rec-pick-btn {
-  margin: 0.6rem 0 0;
+  margin: 0.5rem 0 0;
 }
 .dislike-chips {
-  margin: 0.3rem 0 0.5rem;
-  font-size: 0.8rem;
+  margin: 0.25rem 0 0.5rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.75rem 0.4rem; /* 上下要留 12px，chip 的觸控區才不會互相蓋到 */
+  gap: 0.75rem 0.5rem; /* 上下要留 12px，chip 的觸控區才不會互相蓋到 */
 }
 .dislike-chip {
   position: relative;
   min-height: 32px;
-  padding: 0.15rem 0.6rem;
-  font-size: 0.75rem;
+  padding: 0.25rem 0.5rem;
+  font-size: var(--fs-xs);
   border: 1px solid var(--c-accent-line);
   border-radius: var(--radius-btn);
   background-color: var(--c-surface);
@@ -698,12 +737,12 @@ body {
   justify-content: center;
   min-width: 44px;
   min-height: 44px;
-  margin-left: 0.3rem;
+  margin-left: 0.25rem;
   padding: 0;
   border: 0;
   background: transparent;
   color: var(--c-accent-ink);
-  font-size: 1rem;
+  font-size: var(--fs-md);
   font-weight: 700;
   line-height: 1;
   vertical-align: middle;
@@ -727,7 +766,7 @@ body {
 }
 .modal.help-modal {
   background-color: var(--c-surface);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   max-width: 720px;
   width: 100%;
   height: 92vh;
@@ -741,8 +780,8 @@ body {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.6rem;
-  padding: 0.7rem 1.1rem;
+  gap: 0.5rem;
+  padding: 0.75rem 1rem;
   border-bottom: 1px solid var(--c-line-soft);
 }
 .help-head h3 {
@@ -757,7 +796,7 @@ body {
 /* 「自己選」選擇器：標題＋分頁列在上、內容區自己捲動、摘要＋按鈕固定在底部（Phase 0：手機剛打開就看得到「記下這餐」） */
 .modal.meal-picker {
   background-color: var(--c-surface);
-  border-radius: 16px;
+  border-radius: var(--radius-card);
   max-width: 720px;
   width: 100%;
   max-height: 90vh;
@@ -768,7 +807,7 @@ body {
   box-shadow: 0 12px 40px var(--c-shadow-strong);
 }
 .meal-picker-head {
-  padding: 0.9rem 1.1rem 0.4rem;
+  padding: 0.75rem 1rem 0.5rem;
   border-bottom: 1px solid var(--c-line-soft);
 }
 .meal-picker-head h3 {
@@ -776,17 +815,17 @@ body {
 }
 .meal-picker-tabs {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 .meal-picker-tab {
   flex: 1;
   min-height: 44px;
   border: 1px solid var(--c-line);
-  border-radius: 10px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
   color: var(--c-ink-2);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   cursor: pointer;
 }
 .meal-picker-tab.selected {
@@ -799,40 +838,40 @@ body {
   flex: 1 1 auto;
   min-height: 0;
   overflow-y: auto;
-  padding: 0.6rem 1.1rem;
+  padding: 0.5rem 1rem;
 }
 .meal-picker-foot {
-  padding: 0.5rem 1.1rem 0.8rem;
+  padding: 0.5rem 1rem 0.75rem;
   border-top: 1px solid var(--c-line-soft);
   background-color: var(--c-surface);
 }
 .meal-picker-step-label {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--c-accent-ink);
-  margin: 0.2rem 0 0.35rem;
+  margin: 0.25rem 0 0.25rem;
 }
 .meal-picker-note {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
-  margin: 0.2rem 0 0.5rem;
+  margin: 0.25rem 0 0.5rem;
 }
 .meal-picker-role {
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink-2);
-  margin: 0.8rem 0 0.2rem;
+  margin: 0.75rem 0 0.25rem;
 }
 .meal-picker-category {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--c-muted);
-  margin: 0.4rem 0 0.25rem;
+  margin: 0.5rem 0 0.25rem;
 }
 .meal-picker-group summary {
   min-height: 44px;
   display: flex;
   align-items: center;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
   cursor: pointer;
   list-style: none;
@@ -840,70 +879,63 @@ body {
 .meal-picker-group summary::-webkit-details-marker {
   display: none;
 }
-.meal-picker-group summary::before {
-  content: "▸";
-  margin-right: 0.4rem;
-}
-.meal-picker-group[open] summary::before {
-  content: "▾";
-}
 .meal-picker-estimate, .quick-add {
   border: 1px solid var(--c-line);
-  border-radius: 12px;
-  padding: 0.6rem 0.7rem;
-  margin: 0.2rem 0 0.8rem;
+  border-radius: var(--radius-ctl);
+  padding: 0.5rem 0.75rem;
+  margin: 0.25rem 0 0.75rem;
   background-color: var(--c-surface);
 }
 .meal-picker-estimate-title {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink);
 }
 .meal-picker-estimate-list {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
 }
 .meal-picker-input {
   display: block;
   width: 100%;
   box-sizing: border-box;
   min-height: 44px;
-  margin: 0.35rem 0;
-  padding: 0.4rem 0.6rem;
+  margin: 0.25rem 0;
+  padding: 0.5rem 0.5rem;
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   font-family: inherit;
-  font-size: 1rem;
+  font-size: var(--fs-md);
 }
 .quick-add-row {
-  margin: 0.4rem 0;
+  margin: 0.5rem 0;
 }
 .meal-picker-add-btn {
   min-height: 44px;
-  margin: 0.6rem 0 0.2rem;
+  margin: 0.5rem 0 0.25rem;
 }
 .meal-picker-drinks {
-  margin-top: 0.9rem;
+  margin-top: 0.75rem;
 }
 .meal-picker-hint {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--c-danger);
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.25rem;
 }
 .meal-picker-summary {
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink);
 }
 .meal-picker-gap {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 .meal-picker-gap p {
-  margin: 0.15rem 0;
+  margin: 0.25rem 0;
 }
 .meal-picker-actions {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.5rem;
   justify-content: flex-end;
   margin-top: 0.5rem;
 }
@@ -912,35 +944,35 @@ body {
 }
 
 .compose-step {
-  margin-bottom: 0.7rem;
+  margin-bottom: 0.75rem;
 }
 .compose-step-label {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   font-weight: 600;
   color: var(--c-accent-ink);
-  margin-bottom: 0.35rem;
+  margin-bottom: 0.25rem;
 }
 .compose-axis {
   margin-bottom: 0.5rem;
 }
 .compose-axis-label {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink-2);
   margin-bottom: 0.25rem;
 }
 .compose-options {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 .compose-option {
   min-height: 44px;
   font-family: inherit;
   justify-content: center;
-  padding: 0.3rem 0.65rem;
-  font-size: 0.85rem;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--fs-sm);
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
   color: var(--c-ink);
   cursor: pointer;
@@ -963,7 +995,7 @@ body {
 .compose-scale {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 .compose-scale input[type="range"] {
   flex: 1;
@@ -971,32 +1003,32 @@ body {
   min-height: 44px;
 }
 .compose-scale span {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-accent-ink);
   min-width: 3.2em;
 }
 
 .undo-btn {
-  padding: 0.3rem 0.8rem;
-  font-size: 0.85rem;
-  border-radius: 6px;
+  padding: 0.25rem 0.75rem;
+  font-size: var(--fs-sm);
+  border-radius: var(--radius-ctl);
   cursor: pointer;
 }
 
 .undo-btn {
-  border: 1px solid var(--c-danger-line);
+  border: 1px solid var(--c-line-strong);
   background-color: var(--c-surface);
-  color: var(--c-danger);
+  color: var(--c-ink-2);
 }
 
 .undo-btn:hover {
-  background-color: var(--c-danger-tint);
+  background-color: var(--c-accent-soft);
 }
 
 /* 運動紀錄分頁 */
 .exercise-streak {
-  margin-bottom: 1.2rem;
-  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--c-line);
   border-radius: var(--radius-card);
   background-color: var(--c-accent-soft);
@@ -1007,18 +1039,18 @@ body {
 .exercise-form h3,
 .exercise-list h3 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
+  font-size: var(--fs-md);
 }
 
 .streak-text {
   margin: 0;
-  font-size: 1.2rem;
+  font-size: var(--fs-lg);
   font-weight: 700;
   color: var(--c-accent);
 }
 
 .exercise-form {
-  margin-bottom: 1.2rem;
+  margin-bottom: 1.25rem;
 }
 
 .exercise-list {
@@ -1030,14 +1062,14 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.6rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--c-line);
 }
 
 .exercise-item-info {
   display: flex;
   flex-direction: column;
-  gap: 0.15rem;
+  gap: 0.25rem;
 }
 
 .exercise-item-title {
@@ -1045,14 +1077,14 @@ body {
 }
 
 .exercise-item-meta {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
 /* 本週總覽分頁 */
 .week-summary {
-  margin-bottom: 1.2rem;
-  padding: 0.9rem 1rem;
+  margin-bottom: 1.25rem;
+  padding: 0.75rem 1rem;
   border: 1px solid var(--c-line);
   border-radius: var(--radius-card);
   background-color: var(--c-accent-soft);
@@ -1062,11 +1094,11 @@ body {
 .week-summary h3,
 .week-days h3 {
   margin: 0 0 0.5rem;
-  font-size: 1rem;
+  font-size: var(--fs-md);
 }
 
 .week-summary-line {
-  margin: 0.2rem 0;
+  margin: 0.25rem 0;
 }
 
 .week-days {
@@ -1078,7 +1110,7 @@ body {
   justify-content: space-between;
   align-items: center;
   gap: 0.75rem;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px solid var(--c-line);
 }
 
@@ -1096,15 +1128,15 @@ body {
 
 /* 台式熱門品項參考（保留給運動頁等其他仍在用的地方） */
 .taiwan-ref-note {
-  margin: 0 0 0.8rem;
-  font-size: 0.85rem;
+  margin: 0 0 0.75rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
 .item-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
-  gap: 0.6rem;
+  gap: 0.5rem;
 }
 
 /* 品項卡片純文字（decisions #8）：名稱＋熱量，高度至少 44px 方便手指點 */
@@ -1113,11 +1145,11 @@ body {
   flex-direction: column;
   align-items: flex-start;
   justify-content: center;
-  gap: 0.2rem;
+  gap: 0.25rem;
   min-height: 44px;
-  padding: 0.6rem 0.7rem;
+  padding: 0.5rem 0.75rem;
   border: 2px solid var(--c-line);
-  border-radius: 12px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
   cursor: pointer;
   font-family: inherit;
@@ -1135,12 +1167,12 @@ body {
 
 .item-card-name {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   overflow-wrap: break-word;
 }
 
 .item-card-kcal {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--c-muted);
 }
 
@@ -1154,7 +1186,7 @@ body {
   border-color: var(--c-line-soft);
 }
 .item-card-reason {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--c-danger);
   overflow-wrap: break-word;
   text-align: center;
@@ -1167,25 +1199,25 @@ body {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
     padding: 0.5rem;
-    gap: 0.3rem;
+    gap: 0.25rem;
   }
 
   .tab-btn {
     min-width: 0;
     min-height: 44px;
-    padding: 0.4rem 0.25rem;
-    font-size: 0.95rem;
+    padding: 0.5rem 0.25rem;
+    font-size: var(--fs-md);
     line-height: 1.2;
     text-align: center;
     white-space: nowrap;
-    border-radius: 10px;
+    border-radius: var(--radius-ctl);
   }
 
   /* 表單：欄位改直排單欄，避免橫向擠壓 */
   .form-row {
     flex-direction: column;
     align-items: stretch;
-    gap: 0.7rem;
+    gap: 0.75rem;
   }
 
   .form-field {
@@ -1212,13 +1244,13 @@ body {
 
   .dislike-btn,
   .undo-btn {
-    padding: 0.5rem 0.9rem;
+    padding: 0.5rem 0.75rem;
   }
 
   .form-field input,
   .form-field select {
     min-height: 44px;
-    font-size: 1rem;
+    font-size: var(--fs-md);
   }
 
   /* 字級可讀性：小字至少 14px（0.9rem） */
@@ -1226,7 +1258,7 @@ body {
   .exercise-item-meta,
   .dislike-btn,
   .undo-btn {
-    font-size: 0.9rem;
+    font-size: var(--fs-sm);
   }
 
   /* 列表項：避免長文字造成橫向溢出 */
@@ -1256,14 +1288,14 @@ body {
 
 /* B-1a：選擇器的「已選」段、份量晶片、隱藏／複製、補填（不上色，章程 C4.13） */
 .meal-picker-selected {
-  margin: 0.4rem 0 0.8rem;
-  padding: 0.6rem;
+  margin: 0.5rem 0 0.75rem;
+  padding: 0.5rem;
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface-warm);
 }
 .selected-row {
-  padding: 0.4rem 0;
+  padding: 0.5rem 0;
   border-bottom: 1px dashed var(--c-line);
 }
 .selected-row:last-child {
@@ -1272,38 +1304,38 @@ body {
 .selected-name {
   font-weight: 600;
   color: var(--c-ink);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 .qty-chips {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.35rem;
+  gap: 0.25rem;
 }
 .selected-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.2rem 1rem;
-  margin-top: 0.2rem;
+  gap: 0.25rem 1rem;
+  margin-top: 0.25rem;
 }
 .link-btn {
   min-height: 44px;
-  padding: 0 0.2rem;
+  padding: 0 0.25rem;
   border: none;
   background: none;
   color: var(--c-accent);
   font-family: inherit;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   text-decoration: underline;
   cursor: pointer;
 }
 .item-card-wrap {
   display: flex;
   flex-direction: column;
-  gap: 0.3rem;
+  gap: 0.25rem;
 }
 .item-fill-btn {
   min-height: 44px;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
 }
 .dislike-notice {
   display: flex;
@@ -1320,25 +1352,25 @@ body {
 }
 .meal-picker-disliked {
   margin-top: 1rem;
-  padding-top: 0.6rem;
+  padding-top: 0.5rem;
   border-top: 1px dashed var(--c-line);
 }
 
 /* 工作線 D 切片 7：單品的已選框與份量步進器（不上色，章程 C4.13；按鈕 ≥44px） */
 .food-selected-title {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
 .food-stepper {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 .food-step-btn {
   min-width: 44px;
-  font-size: 1.1rem;
+  font-size: var(--fs-lg);
 }
 .food-step-btn:disabled {
   opacity: 0.45;
@@ -1353,7 +1385,7 @@ body {
 /* 切片 8b：份／克切換與克數輸入（decisions #136）；目前的模式用 aria-pressed 標示，不上色 */
 .food-mode {
   display: inline-flex;
-  gap: 0.2rem;
+  gap: 0.25rem;
 }
 .food-mode-btn[aria-pressed="true"] {
   border-color: var(--c-accent);
@@ -1365,26 +1397,26 @@ body {
   width: 5.5rem;
   min-height: 44px;
   font-family: inherit;
-  font-size: 1rem;
-  padding: 0.3rem 0.5rem;
+  font-size: var(--fs-md);
+  padding: 0.25rem 0.5rem;
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   text-align: right;
   color: var(--c-ink);
   box-sizing: border-box;
 }
 .food-qty-text {
-  margin-top: 0.2rem;
-  font-size: 0.85rem;
+  margin-top: 0.25rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink-2);
   overflow-wrap: break-word;
 }
 #meal-picker-drinks .meal-picker-step-label + .food-selected,
 #meal-picker-drinks .meal-picker-note + .food-selected {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
 }
 #meal-picker-drinks .meal-picker-step-label ~ .meal-picker-step-label {
-  margin-top: 1.4rem;
+  margin-top: 1.5rem;
 }
 
 /* 工作線 D：「我的食物」分頁（狀態只用中性文字，不上色、不警告，章程 C4.13） */
@@ -1392,24 +1424,24 @@ body {
   display: block;
   width: 100%;
   min-height: 44px;
-  margin: 0.4rem 0 0.6rem;
-  padding: 0 0.6rem;
+  margin: 0.5rem 0 0.5rem;
+  padding: 0 0.5rem;
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   font-family: inherit;
-  font-size: 0.95rem;
+  font-size: var(--fs-md);
   box-sizing: border-box;
 }
 .foods-subtabs {
   display: flex;
-  gap: 0.3rem;
-  margin-bottom: 0.4rem;
+  gap: 0.25rem;
+  margin-bottom: 0.5rem;
 }
 /* 四個子分頁（工作線 D 切片 4）：360 寬也要一行放得下「飲品・水果」 */
 .foods-subtabs .meal-picker-tab {
   white-space: nowrap;
   padding: 0 2px;
-  font-size: 0.88rem;
+  font-size: var(--fs-sm);
 }
 #tab-foods .secondary-btn {
   min-height: 44px;
@@ -1422,10 +1454,10 @@ body {
   display: none;
 }
 .foods-group {
-  margin-top: 0.6rem;
+  margin-top: 0.5rem;
 }
 .foods-folded {
-  margin-top: 0.8rem;
+  margin-top: 0.75rem;
 }
 .foods-folded > summary {
   min-height: 44px;
@@ -1439,15 +1471,15 @@ body {
   font-weight: 600;
 }
 .foods-minor {
-  margin-top: 0.2rem;
-  padding-left: 0.8rem;
+  margin-top: 0.25rem;
+  padding-left: 0.75rem;
 }
 .foods-same-sample {
-  margin-top: 0.3rem;
+  margin-top: 0.25rem;
 }
 .foods-disliked-all {
-  margin-top: 1.2rem;
-  padding-top: 0.6rem;
+  margin-top: 1.25rem;
+  padding-top: 0.5rem;
   border-top: 1px solid var(--c-line);
 }
 .food-row {
@@ -1479,47 +1511,47 @@ div.food-row-main {
 .food-meta,
 .food-status {
   color: var(--c-muted);
-  font-size: 0.85rem;
-  margin-top: 0.15rem;
+  font-size: var(--fs-sm);
+  margin-top: 0.25rem;
 }
 .food-detail {
-  padding: 0 0 0.8rem;
+  padding: 0 0 0.75rem;
 }
 .food-detail-line {
-  margin: 0.2rem 0;
-  font-size: 0.9rem;
+  margin: 0.25rem 0;
+  font-size: var(--fs-sm);
   color: var(--c-ink-2);
 }
 .builtin-compare {
-  margin: 0.6rem 0;
-  padding: 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem;
   border: 1px dashed var(--c-line);
-  border-radius: 8px;
-  font-size: 0.85rem;
+  border-radius: var(--radius-ctl);
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 .builtin-compare p {
-  margin: 0 0 0.3rem;
+  margin: 0 0 0.25rem;
 }
 .builtin-compare ul {
   margin: 0;
-  padding-left: 1.2rem;
+  padding-left: 1.25rem;
 }
 
 /* 工作線 C：我的組合（選擇器最上面一列、入口 1 的勾選、今日建議的「存成組合」、我的食物的管理區塊；不上色，章程 C4.13） */
 .saved-row {
-  margin-bottom: 0.8rem;
+  margin-bottom: 0.75rem;
 }
 .saved-row-label {
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
-  margin-bottom: 0.3rem;
+  margin-bottom: 0.25rem;
 }
 .saved-row-cards {
   display: flex;
-  gap: 0.6rem;
+  gap: 0.5rem;
   overflow-x: auto;
-  padding-bottom: 0.3rem;
+  padding-bottom: 0.25rem;
 }
 .saved-card {
   flex: 0 0 auto;
@@ -1528,10 +1560,10 @@ div.food-row-main {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 0.2rem;
-  padding: 0.6rem 0.7rem;
+  gap: 0.25rem;
+  padding: 0.5rem 0.75rem;
   border: 2px solid var(--c-line);
-  border-radius: 12px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
   font-family: inherit;
   text-align: left;
@@ -1546,19 +1578,19 @@ div.food-row-main {
 }
 .saved-card-name {
   font-weight: 600;
-  font-size: 0.85rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink);
   overflow-wrap: break-word;
 }
 .saved-card-meta,
 .saved-card-note {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--c-muted);
   overflow-wrap: break-word;
 }
 .save-as {
-  margin-top: 1.2rem;
-  padding-top: 0.6rem;
+  margin-top: 1.25rem;
+  padding-top: 0.5rem;
   border-top: 1px dashed var(--c-line);
 }
 .save-as-check {
@@ -1573,13 +1605,13 @@ div.food-row-main {
   height: 22px;
 }
 .rec-save-btn {
-  margin-left: 0.4rem;
+  margin-left: 0.5rem;
 }
 .rec-save-form {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.4rem;
+  gap: 0.5rem;
   margin-top: 0.5rem;
 }
 .rec-save-form .foods-search {
@@ -1591,8 +1623,8 @@ div.food-row-main {
 }
 .rec-save-note {
   flex: 1 1 100%;
-  margin: 0.3rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+  font-size: var(--fs-sm);
   color: var(--c-ink-2);
 }
 .saved-block > summary {
@@ -1609,7 +1641,7 @@ div.food-row-main {
 .saved-rename {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
   align-items: center;
 }
 .saved-rename .foods-search {
@@ -1625,7 +1657,7 @@ div.food-row-main {
   display: grid;
   grid-template-columns: repeat(7, minmax(0, 1fr));
   gap: 4px;
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.75rem;
 }
 .today-date {
   position: relative;
@@ -1635,12 +1667,12 @@ div.food-row-main {
   justify-content: center;
   text-align: center;
   min-height: 52px;
-  padding: 0.35rem 0;
+  padding: 0.25rem 0;
   border: 1px solid var(--c-line-strong);
-  border-radius: 10px;
+  border-radius: var(--radius-ctl);
   background: var(--c-surface);
   color: var(--c-ink);
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   line-height: 1.25;
   cursor: pointer;
 }
@@ -1650,7 +1682,7 @@ div.food-row-main {
   color: var(--c-on-accent);
 }
 .today-date-md {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
 }
 .today-date-dot {
   position: absolute;
@@ -1664,7 +1696,7 @@ div.food-row-main {
   display: none;
 }
 .today-day-summary {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.75rem;
   color: var(--c-ink);
 }
 .today-day-summary[hidden] {
@@ -1672,15 +1704,15 @@ div.food-row-main {
 }
 /* 昨天的餐（日期切換切片 3）：預設收合一行，用字與顏色中性 */
 .today-yesterday {
-  margin: 0 0 0.8rem;
+  margin: 0 0 0.75rem;
 }
 .today-yesterday[hidden] {
   display: none;
 }
 .yday-card {
   border: 1px solid var(--c-line);
-  border-radius: 10px;
-  padding: 0.2rem 0.8rem 0.6rem;
+  border-radius: var(--radius-ctl);
+  padding: 0.25rem 0.75rem 0.5rem;
   background: var(--c-bg);
 }
 .yday-card > summary {
@@ -1692,8 +1724,8 @@ div.food-row-main {
   font-weight: 500;
 }
 .yday-note {
-  margin: 0 0 0.4rem;
-  font-size: 0.85rem;
+  margin: 0 0 0.5rem;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 .yday-row {
@@ -1702,7 +1734,7 @@ div.food-row-main {
 }
 .yday-slot {
   font-weight: 600;
-  margin-right: 0.4rem;
+  margin-right: 0.5rem;
 }
 .yday-name {
   color: var(--c-ink);
@@ -1710,8 +1742,8 @@ div.food-row-main {
 .yday-actions {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
-  margin-top: 0.4rem;
+  gap: 0.5rem;
+  margin-top: 0.5rem;
 }
 .yday-btn {
   min-height: 44px;
@@ -1721,8 +1753,8 @@ div.food-row-main {
 }
 .yday-hint {
   display: block;
-  margin-top: 0.3rem;
-  font-size: 0.75rem;
+  margin-top: 0.25rem;
+  font-size: var(--fs-xs);
   color: var(--c-muted);
 }
 .week-backfill-date {
@@ -1731,36 +1763,37 @@ div.food-row-main {
 }
 .week-backfill-date input {
   min-height: 44px;
-  padding: 0.4rem 0.6rem;
+  padding: 0.5rem 0.5rem;
   font: inherit;
   color: var(--c-ink);
   border: 1px solid var(--c-line-strong);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
   background-color: var(--c-surface);
 }
 .week-backfill-slots {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 .rec-plan {
-  margin: 0 0 0.6rem;
+  margin: 0 0 0.5rem;
 }
 .rec-plan .rec-name {
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.25rem;
 }
+.rec-plan .primary-btn,
 .rec-plan .secondary-btn,
 .rec-plan .undo-btn {
-  margin: 0.4rem 0.4rem 0 0;
+  margin: 0.5rem 0.5rem 0 0;
 }
 .rec-plan-invalid {
-  padding-bottom: 0.6rem;
+  padding-bottom: 0.5rem;
   border-bottom: 1px dashed var(--c-line-strong);
 }
 /* 今日建議卡片的按鈕列：同一排、同高、不換行 */
 .rec-actions {
   display: flex;
-  gap: 0.35rem;
+  gap: 0.25rem;
   margin-top: 0.5rem;
 }
 .rec-actions button {
@@ -1768,21 +1801,21 @@ div.food-row-main {
   min-width: 0;
   min-height: 44px;
   margin: 0;
-  padding: 0.3rem 0.1rem;
-  font-size: 0.9rem;
+  padding: 0.25rem 0.25rem;
+  font-size: var(--fs-sm);
   white-space: nowrap;
 }
 /* 自己選視窗底部：記下、記下並存成組合、取消 */
 .meal-picker-actions {
   display: flex;
-  gap: 0.4rem;
+  gap: 0.5rem;
 }
 .meal-picker-actions button {
   flex: 1 1 0;
   min-width: 0;
   white-space: nowrap;
-  padding-left: 0.3rem;
-  padding-right: 0.3rem;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
 }
 .meal-picker-actions #meal-picker-submit-save {
   flex: 2.2 1 0;
@@ -1794,57 +1827,52 @@ div.food-row-main {
   display: none;
 }
 .rec-extra {
-  margin-top: 0.4rem;
+  margin-top: 0.5rem;
 }
 .rec-body [data-plan-pick],
 .rec-body [data-plan-skip] {
-  margin: 0.4rem 0.4rem 0 0;
+  margin: 0.5rem 0.5rem 0 0;
 }
 #today-refresh[hidden] {
   display: none;
 }
 /* 現成飲料分組（decisions #143） */
 .meal-picker-subrole {
-  font-size: 0.8rem;
+  font-size: var(--fs-sm);
   font-weight: 500;
   color: var(--c-muted);
   margin: 0.5rem 0 0.25rem;
 }
 /* 飲料組內的小類標題（decisions #145） */
 .meal-picker-subcat {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   color: var(--c-muted);
-  margin: 0.5rem 0 0.2rem;
+  margin: 0.5rem 0 0.25rem;
 }
 /* 品項分類與飲料分組的收合（decisions #144） */
 .meal-picker-fold > summary {
   cursor: pointer;
-  padding: 0.45rem 0;
+  padding: 0.5rem 0;
   min-height: 44px;
   display: flex;
   align-items: center;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   color: var(--c-ink-2);
 }
 .meal-picker-fold[open] > summary {
-  margin-bottom: 0.3rem;
-}
-/* 昨天的餐不用紅色（PRD 6.1 用字中性）：這餐沒吃、不確定、先不用都是中性咖啡色 */
-.yday-card .undo-btn {
-  color: var(--c-ink-2);
-  border-color: var(--c-line-strong);
+  margin-bottom: 0.25rem;
 }
 
 .meal-picker-search {
   width: 100%;
   min-height: 44px;
   box-sizing: border-box;
-  margin: 0.4rem 0;
-  padding: 0.4rem 0.6rem;
+  margin: 0.5rem 0;
+  padding: 0.5rem 0.5rem;
   font-family: inherit;
-  font-size: 0.9rem;
+  font-size: var(--fs-sm);
   border: 1px solid var(--c-line);
-  border-radius: 8px;
+  border-radius: var(--radius-ctl);
 }
 
 /* 分頁六：食譜（沿用「我的食物」的列與收合組樣式） */
@@ -1852,10 +1880,10 @@ div.food-row-main {
 .recipes-tools[hidden] { display: none; }
 .recipe-card > summary { list-style: none; }
 .recipe-card > summary::-webkit-details-marker { display: none; }
-.recipe-card h4 { margin: 0.6rem 0 0.2rem; font-size: 0.95rem; }
-.recipe-ing, .recipe-steps { margin: 0; padding-left: 1.3rem; }
+.recipe-card h4 { margin: 0.5rem 0 0.25rem; font-size: var(--fs-md); }
+.recipe-ing, .recipe-steps { margin: 0; padding-left: 1.25rem; }
 .recipe-steps li { margin-bottom: 0.25rem; }
-.recipe-nut, .recipe-why, .recipe-note, .recipe-tip { margin: 0.4rem 0 0; font-size: 0.9rem; }
+.recipe-nut, .recipe-why, .recipe-note, .recipe-tip { margin: 0.5rem 0 0; font-size: var(--fs-sm); }
 .recipe-tip { color: var(--c-accent); }
 
 /* 外觀風格選單（基本資料分頁）：每個選項觸控區至少 44px */
@@ -1865,7 +1893,7 @@ div.food-row-main {
 .skin-picker label {
   display: flex;
   align-items: center;
-  gap: 0.6rem;
+  gap: 0.5rem;
   min-height: 44px;
   cursor: pointer;
 }
@@ -1874,8 +1902,8 @@ div.food-row-main {
   height: 1.2rem;
 }
 .skin-picker-note {
-  margin: 0.3rem 0 0;
-  font-size: 0.85rem;
+  margin: 0.25rem 0 0;
+  font-size: var(--fs-sm);
   color: var(--c-muted);
 }
 
@@ -1892,4 +1920,170 @@ div.food-row-main {
 }
 #today-hero[hidden] + .today-streak {
   display: none !important;
+}
+
+/* ===== 2026-12-23 設計整理：三種風格共用 ===== */
+
+/* 收合區塊：右邊同一個箭頭，展開時朝上 */
+details > summary {
+  position: relative;
+  display: flex;
+  align-items: center;
+  padding-right: 2rem;
+  list-style: none;
+  cursor: pointer;
+}
+details > summary::-webkit-details-marker {
+  display: none;
+}
+details > summary::after {
+  content: "";
+  position: absolute;
+  right: 0.5rem;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -6px;
+  border: solid var(--c-muted);
+  border-width: 0 2px 2px 0;
+  transform: rotate(45deg);
+}
+details[open] > summary::after {
+  margin-top: -2px;
+  transform: rotate(225deg);
+}
+.recipe-card > summary {
+  align-items: flex-start;
+}
+.foods-folded {
+  margin-top: 0;
+}
+.foods-folded > summary {
+  border-bottom: 1px solid var(--c-line);
+}
+.yday-card {
+  padding: 0 0.75rem;
+}
+.yday-card[open] {
+  padding-bottom: 0.75rem;
+}
+
+/* 建議卡：熱量是重點，配額等次要資訊跟在後面，數字和單位不拆行 */
+.rec-kcal {
+  color: var(--c-ink);
+  font-size: var(--fs-md);
+  font-weight: 700;
+}
+.rec-kcal,
+.rec-base {
+  white-space: nowrap;
+}
+.rec-base {
+  margin-left: 0.5rem;
+}
+.dislike-chips-label {
+  flex: 1 1 100%;
+  margin-bottom: -0.25rem;
+}
+.rec-actions .rec-log-btn {
+  flex-grow: 1.4;
+}
+
+/* 頂部卡：只有上半部讓位給圓環／飯糰，下面的欄位用滿整張卡 */
+.today-hero-display {
+  margin: 0.75rem 0;
+  font-size: var(--fs-sm);
+}
+.today-hero .taiwan-ref-note {
+  margin-bottom: 0;
+}
+
+/* 表單：勾選框對齊文字；同一格的第二個欄位要隔開 */
+input[type="checkbox"],
+input[type="radio"] {
+  accent-color: var(--c-accent-strong);
+}
+.form-field input[type="checkbox"] {
+  width: 20px;
+  height: 20px;
+  min-height: 0;
+  margin: 0;
+}
+.form-field .allergen-option {
+  gap: 0.5rem;
+  min-height: 44px;
+  font-size: var(--fs-md);
+  color: var(--c-ink);
+}
+.allergen-options {
+  display: grid;
+  grid-template-columns: repeat(3, auto);
+  justify-content: space-between;
+  gap: 0 0.5rem;
+}
+.allergen-options .allergen-option {
+  margin-top: 0;
+}
+.nowrap {
+  white-space: nowrap;
+}
+.form-field > label + label {
+  margin-top: 0.75rem;
+}
+.form-field .taiwan-ref-note {
+  margin-top: 0.5rem;
+}
+.form-field .allergen-option + .taiwan-ref-note {
+  margin-top: 0;
+}
+.form-field > :last-child {
+  margin-bottom: 0;
+}
+
+/* 分頁裡的段落間距 */
+.exercise-weekly-activity,
+.exercise-form,
+.exercise-list,
+.week-summary,
+.week-backfill,
+.week-days {
+  margin: 0 0 1.5rem;
+}
+.week-backfill .week-summary-line {
+  margin-bottom: 0.75rem;
+}
+#exercise-weekly-activity-text {
+  color: var(--c-ink);
+  margin-bottom: 0.25rem;
+}
+.week-backfill-date input {
+  margin-left: 0.5rem;
+}
+.food-detail-line,
+.recipe-nut,
+.recipe-why,
+.recipe-note,
+.recipe-tip {
+  line-height: 1.6;
+}
+.today-date-md,
+.today-hero-stat-value,
+.week-day-value,
+.meal-picker-summary {
+  font-variant-numeric: tabular-nums;
+}
+.item-card-reason {
+  text-align: left;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    transition: none !important;
+  }
+}
+.rec-grid[hidden] {
+  display: none;
+}
+.streak-text {
+  color: var(--c-accent-strong);
 }

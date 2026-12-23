@@ -5,7 +5,7 @@
 ## 現況
 
 - 線上：https://tongxiaooppo-boop.github.io/Lighten2/ ，push 到 master 就發布（GitHub Pages）。
-- 電腦手機框與 UI 修正已完成並發布，沒有未完成的 UI 工作。
+- 電腦手機框已發布。設計整理（decisions #163）在分支 `ui-design-pass`，等使用者看過才合併發布。
 
 ## 手機框（decisions #162）
 
@@ -14,6 +14,15 @@
 - 外框底色的選擇器要帶 `[data-skin]`，不然會被粉彩風的背景圓點蓋過。
 
 ## UI 修改紀錄
+
+### 2026-12-23 設計整理（分支 `ui-design-pass`，decisions #163）
+
+- 字級收成 5 種（`--fs-xs`～`--fs-xl`，大數字另計），圓角收成 `--radius-ctl`、`--radius-card`，色碼收進變數。新樣式請用這些變數。
+- 按鈕、輸入框跟著各風格的字型；加鍵盤焦點框；收合區塊統一用右邊的箭頭（`details > summary::after`）。
+- 經典風 5 張時段圖（`images/gemini/`）裁掉畫在圖裡的白框。
+- 使用說明讀同一個 `lighten2.skin` 設定，三種風格各有一組顏色。
+- 沒資料時才碰 `#today-recs`、`#today-toolbar`、`#today-go-profile`（`showEmptyDay`），否則畫面快照會多出行數。
+- 截圖與量測：`D:/g/claude/tmp/lighten-preview`（`shots.mjs` 三種風格同時跑約 30 秒、`cmp.py` 對照圖、`snapcmp.py` 核對快照差異）。
 
 ### 2026-12-23（caf151d、c5ec54e）
 

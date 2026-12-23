@@ -35,8 +35,8 @@ function setRecipesStatus(t) {
 }
 
 function nutLine(n) {
-  return "約 " + Math.round(n.kcal) + " kcal・蛋白質 " + Math.round(n.protein_g) + " g・碳水 " + Math.round(n.carb_g) +
-    " g・脂肪 " + Math.round(n.fat_g) + " g" + (n.fiber_g != null ? "・纖維 " + Math.round(n.fiber_g) + " g" : "");
+  return "約 " + Math.round(n.kcal) + " kcal・蛋白質 " + Math.round(n.protein_g) + "\u00a0g・碳水 " + Math.round(n.carb_g) +
+    "\u00a0g・脂肪 " + Math.round(n.fat_g) + "\u00a0g" + (n.fiber_g != null ? "・纖維 " + Math.round(n.fiber_g) + "\u00a0g" : "");
 }
 
 function ingList(items) {

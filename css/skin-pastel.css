@@ -23,16 +23,28 @@ html[data-skin="pastel"] {
   --font-body: Huninn, -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang TC",
     "Microsoft JhengHei", sans-serif;
   --font-display: Huninn, "Noto Sans TC", sans-serif;
+  --radius-ctl: 14px;
   --radius-card: 26px;
   --sk-lilac: #CBB8F2;
   --sk-mint: #9FDCC2;
+  --sk-kcal: #D67B60;
+  --sk-lilac-soft: #F1ECF8;
+  --sk-lilac-deep: #A995D8;
+  --sk-lilac-ink: #3D2F55;
+  --sk-tab-edge: #EAD9E9;
+  --sk-press: rgba(74, 63, 92, 0.14);
+  --sk-bubble: #FFE39A;
+  --sk-bubble-ink: #5A4520;
+  --sk-dot-mint: #E7F6EE;
+  --sk-dot-lilac: #EDE5FB;
+  --c-focus: #7B5FC0;
 }
 
 html[data-skin="pastel"] body {
   background-image:
-    radial-gradient(circle at 92% 6%, #FFE3D6 0 70px, transparent 71px),
-    radial-gradient(circle at 4% 34%, #E7F6EE 0 60px, transparent 61px),
-    radial-gradient(circle at 96% 70%, #EDE5FB 0 70px, transparent 71px);
+    radial-gradient(circle at 92% 6%, var(--c-accent-soft) 0 70px, transparent 71px),
+    radial-gradient(circle at 4% 34%, var(--sk-dot-mint) 0 60px, transparent 61px),
+    radial-gradient(circle at 96% 70%, var(--sk-dot-lilac) 0 70px, transparent 71px);
   background-attachment: fixed;
 }
 
@@ -47,20 +59,20 @@ html[data-skin="pastel"] .app-header h1::after {
   height: 6px;
   margin: 4px auto 0;
   border-radius: 3px;
-  background: repeating-linear-gradient(90deg, #FFB59E 0 10px, #9FDCC2 10px 20px, #CBB8F2 20px 30px);
+  background: repeating-linear-gradient(90deg, var(--c-accent) 0 10px, var(--sk-mint) 10px 20px, var(--sk-lilac) 20px 30px);
 }
 
 /* 分頁：圓胖按鈕，選中是薰衣草色 */
 html[data-skin="pastel"] .tab-btn {
   border-color: transparent;
-  box-shadow: 0 2px 0 #EAD9E9;
+  box-shadow: 0 2px 0 var(--sk-tab-edge);
   color: var(--c-muted);
 }
 html[data-skin="pastel"] .tab-btn.is-active {
   background-color: var(--sk-lilac);
   border-color: transparent;
-  color: #3D2F55;
-  box-shadow: 0 2px 0 #A995D8;
+  color: var(--sk-lilac-ink);
+  box-shadow: 0 2px 0 var(--sk-lilac-deep);
 }
 
 /* 卡片與頂部卡 */
@@ -68,10 +80,10 @@ html[data-skin="pastel"] .rec-card,
 html[data-skin="pastel"] .today-hero {
   border-color: transparent;
   border-radius: 26px;
-  box-shadow: 0 4px 0 #F2DCD3;
+  box-shadow: 0 4px 0 var(--c-line);
 }
 html[data-skin="pastel"] #today-hero-kcal-value {
-  color: #D67B60;
+  color: var(--sk-kcal);
   font-size: 2.8rem;
 }
 html[data-skin="pastel"] .rec-card h3 {
@@ -84,7 +96,7 @@ html[data-skin="pastel"] .rec-card h3::before {
   width: 14px;
   height: 14px;
   border-radius: 50% 50% 50% 20%;
-  background: #FFB59E;
+  background: var(--c-accent);
 }
 
 /* 按鈕：Q 彈、有按壓感 */
@@ -92,27 +104,30 @@ html[data-skin="pastel"] .primary-btn,
 html[data-skin="pastel"] .secondary-btn,
 html[data-skin="pastel"] .undo-btn,
 html[data-skin="pastel"] .dislike-btn {
-  border-radius: 14px;
-  box-shadow: 0 3px 0 rgba(74, 63, 92, 0.14);
+  border-radius: var(--radius-card);
+  box-shadow: 0 3px 0 var(--sk-press);
 }
 html[data-skin="pastel"] .primary-btn {
-  background-color: #FFB59E;
-  color: #4A2E25;
+  background-color: var(--c-accent);
+  color: var(--c-on-accent);
 }
 html[data-skin="pastel"] .secondary-btn {
   color: var(--c-ink-2);
-  border-color: #FFB59E;
+  border-color: var(--c-accent);
 }
 html[data-skin="pastel"] .undo-btn,
 html[data-skin="pastel"] .dislike-btn {
-  background-color: #F1ECF8;
+  background-color: var(--sk-lilac-soft);
   border-color: transparent;
-  color: #6E6283;
+  color: var(--c-ink-2);
 }
 
 /* 飯糰角色與對話框（頂部卡） */
-html[data-skin="pastel"] .today-hero {
-  padding-right: 6.4rem;
+html[data-skin="pastel"] .today-hero-label,
+html[data-skin="pastel"] .today-hero-kcal,
+html[data-skin="pastel"] .today-hero-kcal-sub,
+html[data-skin="pastel"] .today-hero-kcal[hidden] ~ .today-hero-stats {
+  padding-right: 5.5rem;
 }
 html[data-skin="pastel"] .hero-bubble {
   display: block;
@@ -121,9 +136,9 @@ html[data-skin="pastel"] .hero-bubble {
   top: -12px;
   margin: 0;
   max-width: calc(100% - 28px);
-  background: #FFE39A;
-  color: #5A4520;
-  font-size: 0.75rem;
+  background: var(--sk-bubble);
+  color: var(--sk-bubble-ink);
+  font-size: var(--fs-xs);
   padding: 2px 9px;
   border-radius: 12px 12px 2px 12px;
 }
@@ -143,6 +158,7 @@ html[data-skin="pastel"] .hero-mascot {
 html[data-skin="pastel"] .status-text,
 html[data-skin="pastel"] .today-hero-nutrition summary,
 html[data-skin="pastel"] .streak-text,
+html[data-skin="pastel"] .recipe-tip,
 html[data-skin="pastel"] .link-btn {
   color: var(--c-accent-ink);
 }

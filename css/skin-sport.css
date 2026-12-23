@@ -26,6 +26,10 @@ html[data-skin="sport"] {
   --radius-card: 14px;
   --sk-neon: #C8F23A;
   --sk-hot: #FF5B3A;
+  --radius-ctl: 10px;
+  --sk-stripe: rgba(200, 242, 58, 0.09);
+  --sk-track: rgba(255, 255, 255, 0.15);
+  --c-focus: #D6401F;
 }
 
 html[data-skin="sport"] body {
@@ -34,18 +38,17 @@ html[data-skin="sport"] body {
 
 /* 頁首：斜切深藍底、螢光綠斜紋 */
 html[data-skin="sport"] .app-header {
-  background-color: #12263A;
-  background-image: repeating-linear-gradient(115deg, transparent 0 22px, rgba(200, 242, 58, 0.09) 22px 27px);
-  color: #FFFFFF;
+  background-color: var(--c-accent);
+  background-image: repeating-linear-gradient(115deg, transparent 0 22px, var(--sk-stripe) 22px 27px);
+  color: var(--c-on-accent);
   text-align: left;
-  padding: 1.2rem 1rem 2.1rem;
+  padding: 1.25rem 1rem 2rem;
   clip-path: polygon(0 0, 100% 0, 100% 74%, 0 100%);
 }
 html[data-skin="sport"] .app-header h1 {
-  font-family: "Noto Sans TC", sans-serif;
+  font-family: var(--font-body);
   font-weight: 900;
-  font-style: italic;
-  font-size: 1.5rem;
+  font-size: var(--fs-xl);
   letter-spacing: 0.02em;
 }
 
@@ -59,41 +62,52 @@ html[data-skin="sport"] .tab-nav {
   grid-template-columns: repeat(3, 1fr);
 }
 html[data-skin="sport"] .tab-btn {
-  padding-left: 0.3rem;
-  padding-right: 0.3rem;
+  padding-left: 0.25rem;
+  padding-right: 0.25rem;
   white-space: nowrap;
 }
 html[data-skin="sport"] .tab-btn {
-  transform: skewX(-12deg);
-  border-radius: 3px;
+  position: relative;
+  z-index: 0;
   border-color: transparent;
+  background: none;
   font-weight: 700;
-  color: #5A6873;
+  color: var(--c-muted);
+}
+html[data-skin="sport"] .tab-btn::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  border-radius: 3px;
+  background: var(--c-surface);
+  transform: skewX(-12deg);
 }
 html[data-skin="sport"] .tab-btn.is-active {
-  background-color: var(--sk-neon);
-  border-color: var(--sk-neon);
-  color: #10202B;
+  color: var(--c-ink);
+}
+html[data-skin="sport"] .tab-btn.is-active::before {
+  background: var(--sk-neon);
 }
 
 /* 卡片與頂部卡 */
 html[data-skin="sport"] .rec-card,
 html[data-skin="sport"] .today-hero {
   border-color: transparent;
-  border-radius: 14px;
+  border-radius: var(--radius-card);
 }
 html[data-skin="sport"] .today-hero-label {
   font-weight: 700;
   letter-spacing: 0.06em;
 }
 html[data-skin="sport"] #today-hero-kcal-value {
-  font-family: Oswald, "Noto Sans TC", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
   font-size: 3.4rem;
-  color: #12263A;
+  color: var(--c-accent);
 }
 html[data-skin="sport"] .today-hero-kcal-unit {
-  font-family: Oswald, "Noto Sans TC", sans-serif;
+  font-family: var(--font-display);
   font-weight: 500;
   color: var(--c-muted);
 }
@@ -101,27 +115,35 @@ html[data-skin="sport"] .today-hero-stat-label {
   font-weight: 700;
 }
 html[data-skin="sport"] .today-hero-stat-value {
-  font-family: Oswald, "Noto Sans TC", sans-serif;
+  font-family: var(--font-display);
 }
 
 /* 餐別標籤：深藍斜塊加英文小字 */
 html[data-skin="sport"] .rec-card h3 {
   display: inline-block;
-  background: #12263A;
-  color: #FFFFFF;
-  padding: 0.1rem 0.7rem;
-  transform: skewX(-12deg);
-  font-family: "Noto Sans TC", sans-serif;
-  font-size: 0.85rem;
+  position: relative;
+  z-index: 0;
+  color: var(--c-on-accent);
+  padding: 0.25rem 0.75rem;
+  font-family: var(--font-body);
+  font-size: var(--fs-sm);
   letter-spacing: 0.06em;
+}
+html[data-skin="sport"] .rec-card h3::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: var(--c-accent);
+  transform: skewX(-12deg);
 }
 html[data-skin="sport"] .rec-card h3::after {
   content: attr(data-en);
-  font-family: Oswald, "Noto Sans TC", sans-serif;
+  font-family: var(--font-display);
   color: var(--sk-neon);
-  margin-left: 0.4rem;
-  font-size: 0.75rem;
-  letter-spacing: 0.14em;
+  margin-left: 0.5rem;
+  font-size: var(--fs-xs);
+  letter-spacing: 0.04em;
 }
 
 /* 按鈕 */
@@ -131,14 +153,14 @@ html[data-skin="sport"] .secondary-btn {
   font-weight: 700;
 }
 html[data-skin="sport"] .primary-btn {
-  background-color: #12263A;
-  color: #FFFFFF;
+  background-color: var(--c-accent);
+  color: var(--c-on-accent);
 }
 html[data-skin="sport"] .undo-btn,
 html[data-skin="sport"] .dislike-btn {
-  background-color: #EEF1EC;
+  background-color: var(--c-bg);
   border-color: transparent;
-  color: #45535E;
+  color: var(--c-ink-2);
   border-radius: 999px;
   font-weight: 700;
 }
@@ -148,8 +170,11 @@ html[data-skin="sport"] .skin-picker label {
 }
 
 /* 已吃比例圓環（頂部卡右上角）與本週熱量長條 */
-html[data-skin="sport"] .today-hero {
-  padding-right: 6.4rem;
+html[data-skin="sport"] .today-hero-label,
+html[data-skin="sport"] .today-hero-kcal,
+html[data-skin="sport"] .today-hero-kcal-sub,
+html[data-skin="sport"] .today-hero-kcal[hidden] ~ .today-hero-stats {
+  padding-right: 5.5rem;
 }
 html[data-skin="sport"] .hero-ring {
   display: grid;
@@ -160,7 +185,7 @@ html[data-skin="sport"] .hero-ring {
   width: 86px;
   height: 86px;
   border-radius: 50%;
-  background: conic-gradient(var(--sk-hot) calc(var(--pct, 0) * 1%), #E4E9E1 0);
+  background: conic-gradient(var(--sk-hot) calc(var(--pct, 0) * 1%), var(--c-line) 0);
   text-align: center;
 }
 html[data-skin="sport"] .hero-ring::before {
@@ -173,16 +198,16 @@ html[data-skin="sport"] .hero-ring::before {
 html[data-skin="sport"] .hero-ring span {
   position: relative;
   grid-area: 1 / 1;
-  font-family: Oswald, "Noto Sans TC", sans-serif;
+  font-family: var(--font-display);
   font-weight: 700;
-  font-size: 1.25rem;
+  font-size: var(--fs-lg);
   line-height: 1;
   transform: translateY(-0.45em);
 }
 html[data-skin="sport"] .hero-ring small {
   position: relative;
   grid-area: 1 / 1;
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   font-weight: 500;
   color: var(--c-muted);
   transform: translateY(0.8em);
@@ -193,10 +218,10 @@ html[data-skin="sport"] .today-streak:not([hidden]) {
   gap: 5px;
   margin: 0 0 1rem;
   padding: 10px 14px;
-  background: #12263A;
-  color: #FFFFFF;
-  border-radius: 14px;
-  font-size: 0.75rem;
+  background: var(--c-accent);
+  color: var(--c-on-accent);
+  border-radius: var(--radius-card);
+  font-size: var(--fs-xs);
   font-weight: 700;
 }
 html[data-skin="sport"] .streak-label {
@@ -214,14 +239,14 @@ html[data-skin="sport"] .streak-day i {
   width: 14px;
   height: 28px;
   border-radius: 3px;
-  background: linear-gradient(to top, var(--sk-neon) calc(var(--h, 0) * 100%), rgba(255, 255, 255, 0.15) 0);
+  background: linear-gradient(to top, var(--sk-neon) calc(var(--h, 0) * 100%), var(--sk-track) 0);
   transform: skewX(-12deg);
 }
 html[data-skin="sport"] .streak-day.is-today i {
-  outline: 2px solid #FFFFFF;
+  outline: 2px solid var(--c-on-accent);
   outline-offset: 1px;
 }
 html[data-skin="sport"] .streak-day small {
-  font-size: 0.75rem;
+  font-size: var(--fs-xs);
   line-height: 1;
 }

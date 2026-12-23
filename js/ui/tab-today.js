@@ -22,6 +22,7 @@ import { renderHero, setHeroSuppressed } from "./today-hero.js";
 import { openMealPicker, initMealPicker } from "./meal-picker/index.js";
 import { todayStr, nowMs, nowIso } from "./clock.js";
 import { slotImage, mealImage, currentSkin } from "./skin.js";
+import { activateTab } from "./tabs.js";
 
 // 時段插畫由目前的外觀風格決定（decisions #8、#160）：skin.js 的 slotImage。
 
@@ -67,7 +68,7 @@ function loggedHtml(logs, slot) {
   }
   const total = logsKcal(logs);
   const names = logs.map(function (l) { return l.name || "已記錄的餐點"; }).join("、");
-  let html = img + '<p class="rec-logged-note">已記錄：' + escapeHtml(names) + "（約 " + Math.round(total) + " kcal）</p>";
+  let html = img + '<p class="rec-logged-note">已記錄：' + escapeHtml(names) + '<span class="nowrap">（約 ' + Math.round(total) + " kcal）</span></p>";
   logs.forEach(function (l) {
     const which = logs.length > 1 ? "「" + escapeHtml(l.name || "") + "」" : "";
     // 一筆時同一排、同高（改、撤銷、存成組合）；多筆時各自一個按鈕帶品名
@@ -179,7 +180,7 @@ function planCardHtml(entry, slot) {
   const head = st === "skip" ? '<div class="rec-name">這餐不吃（預約）</div>'
     : '<div class="rec-name">' + escapeHtml(plan.name) + '</div><div class="rec-meta">預約 · 約 ' + Math.round(entry.result.totals.kcal) + " kcal</div>";
   return '<div class="rec-plan">' + head +
-    '<button type="button" class="secondary-btn" data-plan-log="' + escapeHtml(slot) + '">記下</button>' +
+    '<button type="button" class="primary-btn" data-plan-log="' + escapeHtml(slot) + '">記下</button>' +
     '<button type="button" class="secondary-btn" data-plan-edit="' + escapeHtml(slot) + '">改</button>' +
     '<button type="button" class="undo-btn" data-plan-cancel="' + escapeHtml(plan.id) + '">取消預約</button></div>';
 }
@@ -194,6 +195,17 @@ function planInvalidHtml(entry) {
 function plannedLowText(plannedSlots) {
   const names = SLOTS.filter(function (s) { return plannedSlots[s] && !plannedSlots[s].skip; }).map(function (s) { return SLOT_LABELS[s]; });
   return names.length ? names.join("、") + "已經排進來了，這餐照平常吃就好" : null;
+}
+
+// 熱量後面的次要資訊。難度只有自煮才有意義（現成品項一律零烹調）；基準和縮放後相同時不重複寫
+const TIER_TEXT = { "🟢": "做法簡單", "🟡": "做法普通", "🔴": "做法費工" };
+function metaNotes(rec) {
+  const out = [];
+  if (rec.budget != null) out.push("配額 " + Math.round(rec.budget));
+  if (!rec.is_cook_form && rec.kcal !== rec.scaled_kcal) out.push("基準 " + rec.kcal);
+  if (rec.is_cook_form && rec.implicit && rec.implicit.oil_g > 0) out.push("含用油約 " + rec.implicit.oil_g + "g");
+  if (rec.is_cook_form && TIER_TEXT[rec.tier]) out.push(TIER_TEXT[rec.tier]);
+  return out;
 }
 
 function renderRecs(recs, profile, logsBySlot, plan, catalog) {
@@ -249,17 +261,14 @@ function renderRecs(recs, profile, logsBySlot, plan, catalog) {
       '<div class="rec-name">' + escapeHtml(rec.name) + "</div>" +
       contentNote +
       '<div class="rec-meta">' +
-      escapeHtml(rec.tier) + " · 約 " + rec.scaled_kcal + " kcal" +
-      (rec.is_cook_form
-        ? (rec.implicit && rec.implicit.oil_g > 0 ? '<span class="rec-base">（含用油約 ' + rec.implicit.oil_g + "g）</span>" : "")
-        : '<span class="rec-base">（基準 ' + rec.kcal + " kcal）</span>") +
-      (rec.budget != null ? '<span class="rec-base"> · 配額 ' + Math.round(rec.budget) + " kcal</span>" : "") +
+      '<span class="rec-kcal">約 ' + rec.scaled_kcal + " kcal</span>" +
+      metaNotes(rec).map(function (t) { return '<span class="rec-base">' + escapeHtml(t) + "</span>"; }).join(" ") +
       "</div>" +
       (rec.cook_detail ? '<p class="rec-content-note">' + escapeHtml(rec.cook_detail) + "</p>" : "") +
       dislikeChipsHtml(rec, catalog) +
       // 同一排、同高、不換行：紀錄、自選、不吃、換、改（不吃原本在卡片底下的 #rec-extra，有推薦時搬進這一排）
       '<div class="rec-actions">' +
-      '<button type="button" class="secondary-btn rec-log-btn" data-slot="' + escapeHtml(slot) + '">紀錄</button>' +
+      '<button type="button" class="primary-btn rec-log-btn" data-slot="' + escapeHtml(slot) + '">紀錄</button>' +
       pickBtnHtml(slot) +
       '<button type="button" class="undo-btn rec-skip-btn" data-skip-slot="' + escapeHtml(slot) + '">不吃</button>' +
       '<button type="button" class="dislike-btn" data-id="' + escapeHtml(rec.id) + '">換</button>' +
@@ -325,8 +334,22 @@ function pickBtnHtml(slot) {
   return '<button type="button" class="secondary-btn rec-pick-btn" data-slot="' + escapeHtml(slot) + '">自選</button>';
 }
 
+// 還沒填基本資料：不排五張空白卡，只留提示和一個去填寫的按鈕
+let emptyShown = false; // 沒空過就不碰這些元素
+function showEmptyDay(empty) {
+  if (!empty && !emptyShown) return;
+  emptyShown = empty;
+  const go = $("#today-go-profile");
+  const recs = $("#today-recs");
+  const bar = $("#today-toolbar");
+  if (go) go.hidden = !empty;
+  if (recs) recs.hidden = empty;
+  if (bar) bar.hidden = empty;
+}
+
 export async function buildRecommendation() {
-  setStatus("載入中…");
+  const heroEl = $("#today-hero");
+  if (!heroEl || heroEl.hidden) setStatus("載入中…"); // 畫面已有內容時不插這一行，免得整頁跳一下
   const todayNow = todayStr();
   if (renderedToday !== null && renderedToday !== todayNow) dayOffset = 0; // 跨日（背景放過午夜）回到今天
   renderedToday = todayNow;
@@ -339,6 +362,7 @@ export async function buildRecommendation() {
     return;
   }
 
+  showEmptyDay(!profile);
   if (!profile) {
     setStatus("請先到「基本資料」分頁填寫並按「計算」後，再回來看今日建議。");
     currentRecs = {};
@@ -559,6 +583,8 @@ function openPlanPicker(slot) {
 }
 
 export function initTodayTab() {
+  const go = $("#today-go-profile");
+  if (go) go.addEventListener("click", function () { activateTab("profile"); });
   const refreshBtn = $("#today-refresh");
   if (refreshBtn) {
     refreshBtn.addEventListener("click", function () {
