@@ -24,7 +24,7 @@ async function run() {
     r.onsuccess = () => { const db = r.result; const tx = db.transaction('weight_log', 'readwrite');
       tx.objectStore('weight_log').put({ log_date: '2000-01-05', weight_kg: 81 }); tx.oncomplete = () => { db.close(); res(db.version); }; };
     r.onerror = () => rej(r.error); })`)) === 1, "沒有建出 v1 資料庫");
-  await send("Page.navigate", { url: URL_BASE });
+  await send("Page.navigate", { url: URL_BASE + "?app=1" }); // 桌機尺寸會套手機框（decisions #162），直接測框裡的 App
   await until(`${text("#today-status")}.indexOf("基本資料") !== -1`, "沒有基本資料時，今日建議沒有提示先填基本資料");
   const upgraded = JSON.parse(await js(`new Promise((res) => { const r = indexedDB.open('lighten2'); r.onsuccess = () => { const db = r.result;
     const out = { version: db.version, stores: [...db.objectStoreNames].sort() };
@@ -463,8 +463,22 @@ async function run() {
   H.countCheck();
 }
 
+// 電腦打開只看到手機框，App 在框裡跑（decisions #162）
+async function runDesk() {
+  console.log("[電腦版手機框]");
+  await send("Emulation.setDeviceMetricsOverride", { width: 1440, height: 900, deviceScaleFactor: 1, mobile: false });
+  await send("Page.navigate", { url: URL_BASE });
+  await until(`!!document.querySelector(".desk-phone")?.contentDocument?.querySelector("#today-dates button")`, "手機框裡的今日建議沒有出現");
+  const d = JSON.parse(await js(`(() => { const f = document.querySelector(".desk-phone"), w = f.contentWindow, r = f.getBoundingClientRect();
+    return JSON.stringify({ w: w.innerWidth, h: w.innerHeight, over: w.document.documentElement.scrollWidth, nested: !!w.document.querySelector(".desk-phone"),
+      outer: document.querySelectorAll(".tab-btn").length, mid: Math.abs(r.x * 2 + r.width - innerWidth) + Math.abs(r.y * 2 + r.height - innerHeight) }); })()`));
+  check(d.w === 390 && d.over <= 390 && d.h >= 780, "框裡不是手機尺寸：" + JSON.stringify(d));
+  check(!d.nested && d.outer === 0 && d.mid <= 2, "外層還有 App、框裡又套框，或框沒有置中：" + JSON.stringify(d));
+}
+
 try {
   await run();
+  await runDesk();
 } catch (err) {
   fail(err.message);
 }

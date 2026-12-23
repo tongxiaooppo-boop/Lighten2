@@ -6,7 +6,7 @@ html[data-skin="pastel"] {
   --c-surface-warm: #FFFAF6;
   --c-ink: #4A3F5C;
   --c-ink-2: #6E6283;
-  --c-muted: #7D7090;
+  --c-muted: #766987;
   --c-line: #F2DCD3;
   --c-line-soft: #F6E8E2;
   --c-line-strong: #E6CFC6;
@@ -54,7 +54,7 @@ html[data-skin="pastel"] .app-header h1::after {
 html[data-skin="pastel"] .tab-btn {
   border-color: transparent;
   box-shadow: 0 2px 0 #EAD9E9;
-  color: #8A7C9C;
+  color: var(--c-muted);
 }
 html[data-skin="pastel"] .tab-btn.is-active {
   background-color: var(--sk-lilac);
@@ -71,7 +71,7 @@ html[data-skin="pastel"] .today-hero {
   box-shadow: 0 4px 0 #F2DCD3;
 }
 html[data-skin="pastel"] #today-hero-kcal-value {
-  color: #F08A6C;
+  color: #D67B60;
   font-size: 2.8rem;
 }
 html[data-skin="pastel"] .rec-card h3 {

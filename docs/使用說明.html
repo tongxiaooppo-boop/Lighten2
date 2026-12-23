@@ -1,7 +1,10 @@
 <!DOCTYPE html>
 <html lang="zh-TW">
 <head>
-<script>document.documentElement.className += ' js';</script>
+<script>document.documentElement.className += ' js';
+// 電腦版手機框裡不顯示捲軸（decisions #162）
+try { if (top.document.documentElement.classList.contains('desk')) document.documentElement.style.scrollbarWidth = 'none'; } catch (e) { /* 單獨打開 */ }
+</script>
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>輕盈計畫 使用說明</title>
@@ -14,7 +17,7 @@
   --card: #FFFFFF;
   --ink: #3A2E22;
   --ink-soft: #7A6A58;
-  --accent: #C1652F;
+  --accent: #A85829;
   --accent-deep: #8F4A1F;
   --accent-bg: #FAEFE4;
   --line: #EADFD0;
@@ -120,9 +123,9 @@ table.t th { background: var(--note-bg); }
 .tabbar { display: grid; grid-template-columns: repeat(5, 1fr); gap: .3rem; padding: .5rem 0; border-bottom: 1px solid #EFE3D2; margin: 10px 0 0; }
 .tabbar button {
   min-width: 0; min-height: 44px; padding: .4rem .1rem; font-size: .78rem; line-height: 1.2; text-align: center; white-space: nowrap;
-  border: 1px solid #EFE3D2; border-radius: 10px; background: #fff; color: #8A7A63; font-family: inherit; cursor: pointer;
+  border: 1px solid #EFE3D2; border-radius: 10px; background: #fff; color: #796B57; font-family: inherit; cursor: pointer;
 }
-.tabbar button.is-active { background: #C1652F; border-color: #C1652F; color: #fff; }
+.tabbar button.is-active { background: #A85829; border-color: #A85829; color: #fff; }
 .toplinks { display: none; gap: .5rem; margin: 10px 0 0; flex-wrap: wrap; }
 .js .toplinks { display: flex; }
 .toplinks a { font-size: .88rem; border: 1px solid var(--line); border-radius: 999px; padding: 0 .8em; text-decoration: none; background: #fff; color: var(--ink-soft); }
@@ -132,7 +135,7 @@ table.t th { background: var(--note-bg); }
   flex: 1 1 auto; min-height: 44px; padding: 0 .7rem; font-size: .95rem; font-family: inherit;
   border: 1px solid #EFE3D2; border-radius: 10px; background: #fff; color: #5A4C3A; cursor: pointer;
 }
-.subbar button.selected { border-color: #C1652F; background: #FBF0E6; color: #3A2E22; font-weight: 600; }
+.subbar button.selected { border-color: #A85829; background: #FBF0E6; color: #3A2E22; font-weight: 600; }
 .tabbar, .subbar { display: none; }
 .js .tabbar { display: grid; }
 .js .subbar { display: flex; }

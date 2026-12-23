@@ -10,11 +10,14 @@ import { initFoodsTab } from "./tab-foods.js";
 import { initRecipesTab } from "./tab-recipes.js";
 import { initSkinPicker } from "./skin.js";
 
-initSkinPicker();
-initProfileTab();
-initTodayTab();
-initFoodsTab();
-initExerciseTab();
-initWeekTab();
-initRecipesTab();
-initTabs();
+// 電腦外層只放手機框（index.html <head>，decisions #162），App 在框裡的 iframe 才啟動
+if (!document.documentElement.classList.contains("desk")) {
+  initSkinPicker();
+  initProfileTab();
+  initTodayTab();
+  initFoodsTab();
+  initExerciseTab();
+  initWeekTab();
+  initRecipesTab();
+  initTabs();
+}
