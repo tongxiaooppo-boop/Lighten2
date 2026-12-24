@@ -9,10 +9,11 @@ self.addEventListener("install", (e) => {
   );
 });
 
+// 同網址（github.io）還有別的網站，只刪自己的舊快取。
 self.addEventListener("activate", (e) => {
   e.waitUntil(
     caches.keys()
-      .then((keys) => Promise.all(keys.filter((k) => k !== CACHE).map((k) => caches.delete(k))))
+      .then((keys) => Promise.all(keys.filter((k) => k.startsWith("lighten2-") && k !== CACHE).map((k) => caches.delete(k))))
       .then(() => self.clients.claim())
   );
 });
